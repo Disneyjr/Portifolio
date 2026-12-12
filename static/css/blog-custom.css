@@ -792,3 +792,124 @@ article h1.post-title {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ─────────────────────────────────────────────────
+   REAÇÕES & COMENTÁRIOS (INTERATIVIDADE)
+   ───────────────────────────────────────────────── */
+.post-reactions-section {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.reactions-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.reactions-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.reactions-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.reactions-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.reaction-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.reaction-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+}
+
+.reaction-btn.is-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.12);
+}
+
+.reaction-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.reaction-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--light);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.reaction-btn.is-active .reaction-count {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.post-comments-section {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+}
+
+.comments-header {
+    margin-bottom: 1.25rem;
+}
+
+.comments-title {
+    margin: 0 0 0.35rem 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.comments-subtitle {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.giscus-setup-notice {
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    border: 1px dashed var(--accent);
+    background: var(--accent-soft);
+    color: var(--primary);
+    font-size: 0.9rem;
+}
