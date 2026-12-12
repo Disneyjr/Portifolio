@@ -1,0 +1,123 @@
+{{- $apiUrl := site.Params.reactionsApiUrl | default "" -}}
+<section class="post-reactions-section" id="post-reactions" data-slug="{{ .RelPermalink }}" data-api="{{ $apiUrl }}" aria-label="Reações ao artigo">
+    <div class="reactions-header">
+        <span class="reactions-title">O que achou deste artigo?</span>
+        <span class="reactions-subtitle">Reaja com um clique — sem precisar de login</span>
+    </div>
+    <div class="reactions-bar">
+        <button type="button" class="reaction-btn" data-reaction="useful" aria-pressed="false">
+            <span class="reaction-emoji" aria-hidden="true">👍</span>
+            <span class="reaction-label">Útil</span>
+            <span class="reaction-count" data-count-for="useful">0</span>
+        </button>
+        <button type="button" class="reaction-btn" data-reaction="like" aria-pressed="false">
+            <span class="reaction-emoji" aria-hidden="true">👏</span>
+            <span class="reaction-label">Gostei</span>
+            <span class="reaction-count" data-count-for="like">0</span>
+        </button>
+        <button type="button" class="reaction-btn" data-reaction="rocket" aria-pressed="false">
+            <span class="reaction-emoji" aria-hidden="true">🚀</span>
+            <span class="reaction-label">Excelente</span>
+            <span class="reaction-count" data-count-for="rocket">0</span>
+        </button>
+    </div>
+</section>
+
+<script>
+    (function () {
+        const container = document.getElementById('post-reactions');
+        if (!container) return;
+
+        const slug = container.dataset.slug || window.location.pathname;
+        const apiUrl = (container.dataset.api || '').replace(/\/+$/, '');
+        const storageKey = 'blog_reactions:' + slug;
+        const buttons = Array.from(container.querySelectorAll('.reaction-btn'));
+
+        let userReactions = {};
+        try {
+            userReactions = JSON.parse(localStorage.getItem(storageKey) || '{}');
+        } catch (_) {
+            userReactions = {};
+        }
+
+        function setCount(type, value) {
+            const el = container.querySelector('[data-count-for="' + type + '"]');
+            if (el) el.textContent = String(Math.max(0, Number(value) || 0));
+        }
+
+        function syncActiveState() {
+            buttons.forEach((btn) => {
+                const type = btn.dataset.reaction;
+                const active = Boolean(userReactions[type]);
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+        }
+
+        async function loadCounts() {
+            syncActiveState();
+            if (!apiUrl) {
+                // Modo preview local quando reactionsApiUrl ainda não foi configurado
+                buttons.forEach((btn) => {
+                    const type = btn.dataset.reaction;
+                    setCount(type, userReactions[type] ? 1 : 0);
+                });
+                return;
+            }
+
+            try {
+                const res = await fetch(apiUrl + '?slug=' + encodeURIComponent(slug));
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && data.counts) {
+                    Object.keys(data.counts).forEach((k) => setCount(k, data.counts[k]));
+                }
+            } catch (_) {
+                // Falha silenciosa para não afetar a leitura do post
+            }
+        }
+
+        async function toggleReaction(btn) {
+            const type = btn.dataset.reaction;
+            const wasActive = Boolean(userReactions[type]);
+            const delta = wasActive ? -1 : 1;
+
+            userReactions[type] = !wasActive;
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(userReactions));
+            } catch (_) {}
+
+            const countEl = container.querySelector('[data-count-for="' + type + '"]');
+            const current = countEl ? Number(countEl.textContent) || 0 : 0;
+            setCount(type, current + delta);
+            syncActiveState();
+
+            if (!apiUrl) return;
+
+            btn.disabled = true;
+            try {
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ slug, reaction: type, delta })
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.counts) {
+                        Object.keys(data.counts).forEach((k) => setCount(k, data.counts[k]));
+                    }
+                }
+            } catch (_) {
+                // Mantém atualização otimista local em caso de erro de rede
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        buttons.forEach((btn) => {
+            btn.addEventListener('click', () => toggleReaction(btn));
+        });
+
+        loadCounts();
+    })();
+</script>

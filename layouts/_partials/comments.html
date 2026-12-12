@@ -1,0 +1,34 @@
+{{- $giscus := site.Params.giscus -}}
+{{- if and $giscus $giscus.enabled -}}
+<section class="post-comments-section" id="comments" aria-label="Comentários">
+    <div class="comments-header">
+        <h3 class="comments-title">💬 Comentários & Discussão</h3>
+        <p class="comments-subtitle">Tem alguma dúvida, sugestão ou outra abordagem? Participe usando sua conta do GitHub.</p>
+    </div>
+
+    {{- if and $giscus.repo $giscus.repoId $giscus.categoryId -}}
+    <div class="giscus-wrapper">
+        <script src="https://giscus.app/client.js"
+            data-repo="{{ $giscus.repo }}"
+            data-repo-id="{{ $giscus.repoId }}"
+            data-category="{{ $giscus.category | default "General" }}"
+            data-category-id="{{ $giscus.categoryId }}"
+            data-mapping="{{ $giscus.mapping | default "pathname" }}"
+            data-strict="{{ $giscus.strict | default "0" }}"
+            data-reactions-enabled="{{ $giscus.reactionsEnabled | default "1" }}"
+            data-emit-metadata="{{ $giscus.emitMetadata | default "0" }}"
+            data-input-position="{{ $giscus.inputPosition | default "top" }}"
+            data-theme="{{ $giscus.theme | default "light" }}"
+            data-lang="{{ $giscus.lang | default "pt" }}"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+        </script>
+    </div>
+    {{- else if hugo.IsServer -}}
+    <div class="giscus-setup-notice">
+        <strong>Giscus quase pronto:</strong> preencha <code>repoId</code> e <code>categoryId</code> em <code>hugo.yaml</code> (gerados em <a href="https://giscus.app/pt" target="_blank" rel="noopener">giscus.app/pt</a>) para exibir os comentários aqui.
+    </div>
+    {{- end -}}
+</section>
+{{- end -}}
