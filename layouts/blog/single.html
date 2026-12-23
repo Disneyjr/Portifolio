@@ -18,6 +18,13 @@
 
 {{- $readingTime := .ReadingTime -}}
 {{- if lt $readingTime 1 }}{{ $readingTime = 1 }}{{ end -}}
+{{- $aiWordCount := 0 -}}
+{{- $aiReadingTime := 1 -}}
+{{- if $hasAI -}}
+  {{- $aiWordCount = countwords $aiContent -}}
+  {{- $aiReadingTime = div (add $aiWordCount 199) 200 -}}
+  {{- if lt $aiReadingTime 1 }}{{ $aiReadingTime = 1 }}{{ end -}}
+{{- end -}}
 
 <article class="blog-article-wrapper ph3 ph4-ns pv4">
     <div class="blog-main max-width-container center">
@@ -104,6 +111,7 @@
                                 {{ with $aiEffort }}
                                 <span class="ai-spec-badge effort-spec-{{ . | lower }}">Effort: <strong>{{ . | upper }}</strong></span>
                                 {{ end }}
+                                <span class="ai-spec-badge" title="{{ $aiWordCount }} palavras">⏱️ ~{{ $aiReadingTime }} min</span>
                             </div>
                         </div>
                         <div class="ai-text markdown-body">
@@ -201,13 +209,17 @@
 
         btnHuman.classList.remove('active');
         btnAi.classList.remove('active');
-        if (btnSplit) btnSplit.classList.remove('active');
+        btnHuman.setAttribute('aria-selected', 'false');
+        btnAi.setAttribute('aria-selected', 'false');
+        if (btnSplit) {
+            btnSplit.classList.remove('active');
+            btnSplit.setAttribute('aria-selected', 'false');
+        }
         wrapper.classList.remove('split-view');
 
         if (type === 'ai') {
             btnAi.classList.add('active');
             btnAi.setAttribute('aria-selected', 'true');
-            btnHuman.setAttribute('aria-selected', 'false');
             humanContent.classList.add('hidden');
             aiContent.classList.remove('hidden');
         } else if (type === 'split') {
@@ -221,7 +233,6 @@
         } else {
             btnHuman.classList.add('active');
             btnHuman.setAttribute('aria-selected', 'true');
-            btnAi.setAttribute('aria-selected', 'false');
             humanContent.classList.remove('hidden');
             aiContent.classList.add('hidden');
         }
@@ -237,12 +248,37 @@
         }
     }
 
+    function copyTextWithFeedback(text, btn, successLabel) {
+        const showCopied = () => {
+            const original = btn.textContent;
+            btn.textContent = successLabel;
+            setTimeout(() => { btn.textContent = original; }, 2000);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(showCopied).catch(() => fallbackCopy(text, showCopied));
+        } else {
+            fallbackCopy(text, showCopied);
+        }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+        try {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (ok) onSuccess();
+        } catch (_) {}
+    }
+
     function copyPostLink(btn) {
-        navigator.clipboard.writeText(window.location.href).then(() => {
-            const original = btn.innerHTML;
-            btn.innerHTML = '✅ Link Copiado!';
-            setTimeout(() => { btn.innerHTML = original; }, 2000);
-        });
+        copyTextWithFeedback(window.location.href, btn, '✅ Link Copiado!');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -283,10 +319,7 @@
             copyBtn.className = 'code-copy-btn';
             copyBtn.textContent = '📋 Copiar';
             copyBtn.addEventListener('click', () => {
-                navigator.clipboard.writeText(code.innerText).then(() => {
-                    copyBtn.textContent = '✅ Copiado!';
-                    setTimeout(() => { copyBtn.textContent = '📋 Copiar'; }, 2000);
-                });
+                copyTextWithFeedback(code.innerText, copyBtn, '✅ Copiado!');
             });
 
             toolbar.appendChild(langSpan);

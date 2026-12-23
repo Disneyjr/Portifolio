@@ -1,76 +1,15 @@
- /* Paleta 1: Azul Profissional (atual) 
-        :root {
-            --primary: #2c3e50;
-            --accent: #3498db;
-            --accent-dark: #2980b9;
-            --light: #ecf0f1;
-            --dark: #1a1a1a;
-            --text: #2c3e50;
-            --text-secondary: #7f8c8d;
-            --border: #e0e0e0;
-            --success: #27ae60;
-            --warning: #f39c12;
-        }
-*/
- /* Paleta 2: Verde Moderno (descomente para usar)
-        :root {
-            --primary: #1e5631;
-            --accent: #4ecdc4;
-            --accent-dark: #2a9d8f;
-            --light: #f0f7f4;
-            --dark: #1a1a1a;
-            --text: #1e5631;
-            --text-secondary: #6b8e7e;
-            --border: #d4e8e4;
-            --success: #27ae60;
-            --warning: #f39c12;
-        }
-        */
-
- /* Paleta 3: Roxo Sofisticado (descomente para usar)
-        :root {
-            --primary: #2d1b69;
-            --accent: #7b2cbf;
-            --accent-dark: #5a189a;
-            --light: #f8f6ff;
-            --dark: #1a1a1a;
-            --text: #2d1b69;
-            --text-secondary: #7f6fa8;
-            --border: #e8dff5;
-            --success: #27ae60;
-            --warning: #f39c12;
-        }
-        */
-
- /* Paleta 5: Minimalista (descomente para usar)*/
- :root {
-     --primary: #262626;
-     --accent: #0066cc;
-     --accent-dark: #0052a3;
-     --light: #f5f5f5;
-     --dark: #1a1a1a;
-     --text: #262626;
-     --text-secondary: #757575;
-     --border: #e0e0e0;
-     --success: #27ae60;
-     --warning: #f39c12;
- }
-
-
- /* Paleta 6: Tech Ousada (descomente para usar)
-        :root {
-            --primary: #0a0e27;
-            --accent: #00d4ff;
-            --accent-dark: #0099cc;
-            --light: #f0f8ff;
-            --dark: #1a1a1a;
-            --text: #0a0e27;
-            --text-secondary: #6b8d9f;
-            --border: #d4e8ff;
-            --success: #27ae60;
-            --warning: #f39c12;
-        }
-        */
+:root {
+    --primary: #262626;
+    --accent: #0066cc;
+    --accent-dark: #0052a3;
+    --light: #f5f5f5;
+    --dark: #1a1a1a;
+    --text: #262626;
+    --text-secondary: #757575;
+    --border: #e0e0e0;
+    --success: #27ae60;
+    --warning: #f39c12;
+}
 
  * {
      margin: 0;
@@ -678,4 +617,48 @@
     margin-top: auto;
     padding-top: 12px;
     border-top: 1px solid var(--border);
+}
+
+.header-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    object-fit: cover;
+}
+
+.about-paragraph-spaced {
+    margin-top: 15px;
+}
+
+.project-subtitle {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+.certifications-box {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.certifications-title {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.footer-copyright {
+    font-size: 0.9em;
+    color: #95a5a6;
+    margin-top: 15px;
 }
