@@ -17,19 +17,19 @@ params:
   github: "https://github.com/Disneyjr"
   linkedin: "https://linkedin.com/in/disney-teixeira"
   # URL do Cloudflare Worker para reações sem login (ex: "https://blog-reactions.seu-subdominio.workers.dev")
-  reactionsApiUrl: ""
+  reactionsApiUrl: "https://blog-telegram-bot.telewk.workers.dev/reactions"
   giscus:
     enabled: true
-    repo: "Disneyjr/Disneyjr.github.io"
-    repoId: "" # Preencher via https://giscus.app/pt
-    category: "General"
-    categoryId: "" # Preencher via https://giscus.app/pt
+    repo: "Disneyjr/Portifolio"
+    repoId: "R_kgDOM2EVJA"
+    category: "Announcements"
+    categoryId: "DIC_kwDOM2EVJM4DONbk"
     mapping: "pathname"
     strict: "0"
     reactionsEnabled: "1"
     emitMetadata: "0"
-    inputPosition: "top"
-    theme: "light"
+    inputPosition: "bottom"
+    theme: "preferred_color_scheme"
     lang: "pt"
 
 taxonomies:

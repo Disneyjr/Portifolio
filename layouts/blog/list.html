@@ -8,8 +8,26 @@
                     Artigos sobre Engenharia de Backend (.NET &amp; Go), Microserviços e Arquitetura — no formato <strong>Dual-Mode</strong> (Texto Original + Versão Gerada por IA com registro de Modelo e Effort).
                 </p>
             </div>
-            <a href="{{ "/" | relURL }}" class="back-portfolio-btn">← Voltar ao Portfólio</a>
+            <div class="blog-list-actions">
+                {{- with .OutputFormats.Get "RSS" -}}
+                <a href="{{ .RelPermalink }}" class="blog-rss-btn" title="Assinar feed RSS do blog" target="_blank" rel="noopener">📡 RSS</a>
+                {{- end -}}
+                <a href="{{ "/" | relURL }}" class="back-portfolio-btn">← Voltar ao Portfólio</a>
+            </div>
         </div>
+
+        {{- if gt (len site.Taxonomies.tags) 0 -}}
+        <nav class="blog-tags-filter" aria-label="Filtrar por tag">
+            <span class="blog-tags-filter-label">Tags:</span>
+            <div class="blog-tags-filter-list">
+                {{- range site.Taxonomies.tags.ByCount -}}
+                <a href="{{ "/tags/" | relLangURL }}{{ .Name | urlize }}/" class="blog-tag-filter-pill">
+                    #{{ .Name }} <span class="blog-tag-count">{{ .Count }}</span>
+                </a>
+                {{- end -}}
+            </div>
+        </nav>
+        {{- end -}}
 
         {{- if .Content -}}
         <section class="cf pv2 f5 measure-wide lh-copy nested-links">

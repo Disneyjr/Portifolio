@@ -3,7 +3,7 @@
   {{- $title = printf "%s | %s" .Title .Site.Title -}}
 {{- end -}}
 {{- $description := .Description | default .Params.description | default .Summary | default .Site.Params.description | plainify | htmlUnescape | chomp -}}
-{{- $image := "/Imagens/foto_perfil.png" | absURL -}}
+{{- $image := "Imagens/foto_perfil.png" | absURL -}}
 {{- with .Params.featured_image -}}
   {{- $image = . | absURL -}}
 {{- end -}}
